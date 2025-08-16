@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload Weight‑Slip Image Extract</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: url('/static/farming.jpg') center center/cover no-repeat fixed;
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(34,34,47,0.26);
+      z-index: 0;
+    }
+    .center-form-container {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.32);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px 0 rgba(40,32,62,0.09);
+      padding: 36px 32px 28px 32px;
+      text-align: center;
+      max-width: 400px;
+      width: 90vw;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    h2 {
+      margin-bottom: 18px;
+      color: #144217;
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+    form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    input[type="file"] {
+      display: none;
+    }
+    .custom-file-label {
+      width: 100%;
+      display: inline-block;
+      padding: 11px 0;
+      background: linear-gradient(90deg, #36d16f 0%, #217300 100%);
+      color: #fff;
+      font-weight: 500;
+      border-radius: 11px;
+      font-size: 1.07rem;
+      margin-bottom: 16px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px 0 rgba(50,110,210,0.09);
+      transition: background 0.18s, box-shadow 0.16s, transform 0.15s;
+      border: none;
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+    .custom-file-label:hover, .custom-file-label:focus {
+      background: linear-gradient(90deg, #63e97e 0%, #36d16f 100%);
+      box-shadow: 0 4px 13px rgba(50,110,210,0.09);
+      transform: translateY(-2px) scale(1.03);
+      outline: none;
+    }
+    .file-name {
+      color: #234e70;
+      font-size: 1em;
+      margin: 2px 0 8px 0;
+      font-style: italic;
+      min-height: 1.2em;
+    }
+    button {
+      width: 100%;
+      padding: 12px 0;
+      background: linear-gradient(90deg, #2c9600 0%, #217300 100%);
+      color: white;
+      border: none;
+      border-radius: 13px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      letter-spacing: 0.8px;
+      margin-top: 10px;
+      box-shadow: 0 2px 8px 0 rgba(34,49,100,0.08);
+      cursor: pointer;
+      transition: background 0.19s, box-shadow 0.17s, transform 0.17s;
+    }
+    button:hover, button:focus {
+      background: linear-gradient(90deg, #4ac745 0%, #217300 100%);
+      box-shadow: 0 4px 13px rgba(34,79,40,0.20);
+      transform: translateY(-2px) scale(1.03);
+      outline: none;
+    }
+    @media (max-width: 480px) {
+      .center-form-container {
+        width: 97vw;
+        padding: 20px 4vw 16px 4vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="center-form-container">
+    <h2>Upload Weight Slip</h2>
+    <form method="post" action="/extract" enctype="multipart/form-data">
+      <label for="file" class="custom-file-label" tabindex="0">Choose Weight Slip Image</label>
+      <input type="file" name="file" id="file" accept="image/*" required onchange="updateFileName()" />
+      <div class="file-name" id="file-name"></div>
+      <button type="submit">Upload & Extract</button>
+    </form>
+    <script>
+      function updateFileName() {
+        var fileInput = document.getElementById('file');
+        var fileNameDiv = document.getElementById('file-name');
+        if (fileInput.files.length)
+          fileNameDiv.textContent = fileInput.files[0].name;
+        else
+          fileNameDiv.textContent = "";
+      }
+      // Always reset value before opening picker, so selection works every click
+      document.querySelector('.custom-file-label').onclick = function(e) {
+        var fileInput = document.getElementById('file');
+        fileInput.value = ""; // Always reset
+        fileInput.click();
+        e.preventDefault(); // Prevent default label action
+      };
+    </script>
+  </div>
+</body>
+</html>

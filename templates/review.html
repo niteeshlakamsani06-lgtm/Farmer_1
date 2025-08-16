@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Review & Correct Slip Data</title>
+  <style>
+
+    input, select {
+  width: 100%;
+  padding: 11px 12px;
+  background: #f3f8fd;           /* << Soft, light blueish white */
+  border: 1.3px solid #c3c6cd;
+  border-radius: 10px;
+  font-size: 1.07rem;
+  margin-bottom: 2px;
+  transition: border 0.2s, box-shadow 0.2s, background 0.12s;
+  box-sizing: border-box;
+}
+input:focus, select:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 0 1.5px #1976d24e;
+  outline: none;
+  background: #e7f1fb;           /* << Slightly deeper on focus for contrast */
+}
+
+
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: url('/static/cutting_2.jpg') center center/cover no-repeat fixed;
+      min-height: 100vh;
+      /* Slightly dark overlay for readability */
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 34, 34, 0.3); /* soft dark overlay */
+      z-index: 0;
+    }
+    .container {
+      position: relative;
+      max-width: 540px;
+      margin: 40px auto;
+      background: rgba(255,255,255,0.28);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px 0 rgba(40,32,62,0.09);
+      padding: 36px 30px 28px 30px;
+      z-index: 1;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-weight: 500;
+      color: #11386f;
+      letter-spacing: 1px;
+    }
+    .note {
+      color: #3a3a3a;
+      background: rgba(255,255,255,0.24);
+      border-radius: 12px;
+      padding: 9px 16px 9px 18px;
+      font-size: 1.07em;
+      margin-bottom: 26px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: 500;
+      display: block;
+      margin-bottom: 8px;
+      color: #234e70;
+      letter-spacing: 0.1px;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      background: rgba(255,255,255,0.7);
+      border: 1.3px solid #c3c6cd;
+      border-radius: 10px;
+      font-size: 1.07rem;
+      margin-bottom: 2px;
+      transition: border 0.2s, box-shadow 0.2s;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      border-color: #1976d2;
+      box-shadow: 0 0 0 1.5px #1976d24e;
+      outline: none;
+      background: rgba(255,255,255,0.78);
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #1976d2 0%, #0c4785 100%);
+      color: white;
+      border: none;
+      border-radius: 13px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      letter-spacing: 0.8px;
+      margin-top: 24px;
+      box-shadow: 0 2px 8px 0 rgba(40,32,62,0.09);
+      cursor: pointer;
+      transition: background 0.17s, box-shadow 0.18s;
+    }
+    button:hover {
+      background: linear-gradient(90deg, #449ae6 0%, #1557a5 100%);
+      box-shadow: 0 4px 13px rgba(34,49,100,0.17);
+    }
+    .uploaded-note {
+      margin-top:16px;
+      color:#555;
+      font-size:0.97em;
+      background: rgba(255,255,255,0.15);
+      padding: 8px 14px;
+      border-radius: 7px;
+      text-align: center;
+      font-style: italic;
+    }
+    @media (max-width: 620px) {
+      .container {
+        max-width: 99vw;
+        margin: 12px;
+        padding: 13px 7vw 22px 7vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Review & Correct Extracted Data</h2>
+    <div class="note">
+      Please check all fields for accuracy. You can manually edit any value before saving.
+    </div>
+    <form method="post" action="/process">
+      <div class="form-group">
+        <label for="miller_name">Miller Name</label>
+        <select name="miller_name" id="miller_name" required>
+          <option value="">-- Select Miller --</option>
+          <option value="Sri Varasiddi Vinayaka Traders"
+            {% if data.get('miller_name') == "Sri Varasiddi Vinayaka Traders" %}selected{% endif %}>Sri Varasiddi Vinayaka Traders</option>
+          <option value="Sai Havisha Agro Industries,"
+            {% if data.get('miller_name') == "Sai Havisha Agro Industries," %}selected{% endif %}>Sai Havisha Agro Industries,</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="name">Customer Name</label>
+        <input type="text" name="Name" id="name" value="{{ data.get('Name', '') }}" required />
+      </div>
+      <div class="form-group">
+        <label for="rst_no">RST No</label>
+        <input type="text" name="RST_No" id="rst_no" value="{{ data.get('RST_No', data.get('Rst_No', '')) }}" required />
+      </div>
+      <div class="form-group">
+        <label for="bags">No. of Bags</label>
+        <input type="number" min="0" name="Bags" id="bags" value="{{ data.get('Bags', '') }}" required />
+      </div>
+      <div class="form-group">
+        <label for="tons">Tons</label>
+        <input type="text" name="Tons" id="tons" value="{{ data.get('Tons', '') }}" />
+      </div>
+      <div class="form-group">
+        <label for="net_weight">Net Weight (Kg)</label>
+        <input type="number" step="0.01" name="Net_Wt_Kg" id="net_weight" value="{{ data.get('Net_Wt_Kg', '') }}" required />
+      </div>
+      <div class="form-group">
+        <label for="date_gross">Date (Gross)</label>
+        <input type="text" name="Date_Gross" id="date_gross" value="{{ data.get('Date_Gross', '') }}" />
+      </div>
+      <div class="form-group">
+        <label for="vehicle_no">Vehicle No</label>
+        <input type="text" name="Vehicle_No" id="vehicle_no" value="{{ data.get('Vehicle_No', '') }}" required />
+      </div>
+      <div class="form-group">
+        <label for="type_of_grains">Type of grains</label>
+        <select name="type_of_grains" id="type_of_grains" required>
+          <option value="">-- Select dry or wet --</option>
+          <option value="wet" {% if data.get('type_of_grains') == "wet" %}selected{% endif %}>wet</option>
+          <option value="dry" {% if data.get('type_of_grains') == "dry" %}selected{% endif %}>dry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="aadhaar">Aadhar Number</label>
+        <input type="text" name="aadhaar" id="aadhaar" maxlength="12" value="{{ data.get('aadhaar', '') }}" />
+      </div>
+      <div class="form-group">
+        <label for="phone_number">Phone Number</label>
+        <input type="text" name="phone_number" id="phone_number" maxlength="10" value="{{ data.get('phone_number', '') }}" />
+      </div>
+      <div class="form-group">
+        <label for="moisture">Moisture Content (Mc)</label>
+        <input type="text" name="moisture" id="moisture" value="{{ data.get('moisture', '') }}" />
+      </div>
+      <div class="form-group">
+        <label for="moisture_cutting">Moisture Cutting (Mc)</label>
+        <input type="text" name="moisture_cutting" id="moisture_cutting" value="{{ data.get('moisture_cutting', '') }}" />
+      </div>
+      <div class="form-group">
+        <label for="farmer_price">Farmer Price per 75kg bag</label>
+        <input type="number" min="0" name="farmer_price" id="farmer_price" value="{{ data.get('farmer_price', '') }}" required />
+      </div>
+      <div class="form-group">
+        <label for="mill_price">Mill Price per 75kg bag</label>
+        <input type="number" min="0" name="mill_price" id="mill_price" value="{{ data.get('mill_price', '') }}" required />
+      </div>
+      <div class="form-group">
+        <label for="note">Note</label>
+        <input type="text" name="note" id="note" value="{{ data.get('note', '') }}" />
+      </div>
+      <button type="submit">Save</button>
+    </form>
+    {% if data.get('uploaded_image') %}
+      <div class="uploaded-note">
+        Uploaded file: {{ data.get('uploaded_image') }}
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
